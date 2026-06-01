@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Sign Up - AgroRise</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background-image: linear-gradient(rgba(16, 67, 37, 0.55), rgba(16, 67, 37, 0.55)), url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Sora', sans-serif;
+      color: #152f17;
+    }
+    .signup-card {
+      width: min(540px, calc(100vw - 32px));
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+    }
+    .signup-hero {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .signup-hero h2 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      color: var(--green);
+    }
+    .signup-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .signup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .signup-actions a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="signup-card">
+    <div class="signup-hero">
+      <h2>Seller Sign Up</h2>
+      <p>Create your AgroRise seller account to upload products, manage inventory, and receive buyer orders.</p>
+    </div>
+    <form id="sellerSignup">
+      <div class="form-group">
+        <label for="sellerShopName">Shop Name</label>
+        <input id="sellerShopName" type="text" placeholder="Your shop name" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sellerFirstName">Owner First Name</label>
+          <input id="sellerFirstName" type="text" placeholder="First name" required />
+        </div>
+        <div class="form-group">
+          <label for="sellerLastName">Owner Last Name</label>
+          <input id="sellerLastName" type="text" placeholder="Last name" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="sellerEmail">Email Address</label>
+        <input id="sellerEmail" type="email" placeholder="you@shop.com" required />
+      </div>
+      <div class="form-group">
+        <label for="sellerPhone">Phone Number</label>
+        <input id="sellerPhone" type="tel" placeholder="10-digit mobile number" pattern="\d{10}" required />
+      </div>
+      <div class="form-group">
+        <label for="sellerLocation">Shop Location</label>
+        <input id="sellerLocation" type="text" placeholder="City or village" required />
+      </div>
+      <div class="form-group">
+        <label for="sellerCategory">Product Category</label>
+        <select id="sellerCategory" required>
+          <option value="">Select category</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Grains">Grains</option>
+          <option value="Spices">Spices</option>
+          <option value="Pulses">Pulses</option>
+          <option value="Dairy">Dairy</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sellerPassword">Password</label>
+          <input id="sellerPassword" type="password" placeholder="Min 6 characters" required />
+        </div>
+        <div class="form-group">
+          <label for="sellerConfirmPassword">Confirm Password</label>
+          <input id="sellerConfirmPassword" type="password" placeholder="Repeat password" required />
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:12px;">
+        <label style="font-size:0.95rem;line-height:1.5;"><input id="sellerTerms" type="checkbox" style="margin-right:8px;" required/> I agree to the <a href="#" style="color:var(--green);text-decoration:underline;">Terms & Conditions</a></label>
+      </div>
+      <div class="signup-actions">
+        <a href="seller-login.html">Back to Login</a>
+        <button type="submit" class="btn-primary">Create Seller Account →</button>
+      </div>
+    </form>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted);">Already a seller? <a href="seller-login.html">Sign In</a></p>
+  </main>
+
+  <script>
+    document.getElementById('sellerSignup').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const shopName = document.getElementById('sellerShopName').value.trim();
+      const firstName = document.getElementById('sellerFirstName').value.trim();
+      const lastName = document.getElementById('sellerLastName').value.trim();
+      const email = document.getElementById('sellerEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('sellerPhone').value.trim();
+      const location = document.getElementById('sellerLocation').value.trim();
+      const category = document.getElementById('sellerCategory').value;
+      const password = document.getElementById('sellerPassword').value;
+      const confirmPassword = document.getElementById('sellerConfirmPassword').value;
+      const termsAccepted = document.getElementById('sellerTerms').checked;
+
+      if (!termsAccepted) {
+        alert('Please agree to the Terms & Conditions.');
+        return;
+      }
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+      if (!category) {
+        alert('Please select a product category.');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('agro_seller_users') || '[]');
+      if (users.some(u => u.email === email)) {
+        alert('A seller account already exists with that email.');
+        return;
+      }
+
+      const user = {
+        id: Date.now(),
+        shopName,
+        ownerName: `${firstName} ${lastName}`.trim(),
+        email,
+        phone,
+        location,
+        category,
+        password,
+        createdAt: new Date().toISOString(),
+        status: 'Active'
+      };
+      users.push(user);
+      localStorage.setItem('agro_seller_users', JSON.stringify(users));
+      localStorage.setItem('agro_seller_current', JSON.stringify(user));
+      alert('Seller account created. Redirecting to seller dashboard.');
+      window.location = 'seller.html';
+    });
+  </script>
+</body>
+</html>

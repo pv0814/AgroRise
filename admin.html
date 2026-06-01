@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgroRise – Rural Entrepreneurship System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div id="auth-container">
+    <main class="auth-main" style="max-width:760px;margin:36px auto;padding:20px;">
+      <section id="loginSection" style="background:white;padding:18px;border-radius:12px;margin-bottom:18px;">
+        <h2 style="font-family: 'Playfair Display', serif;color:var(--green);margin-bottom:12px;">Login</h2>
+        <form id="authLogin">
+          <div class="form-group">
+            <label for="a_email">Email</label>
+            <input id="a_email" type="email" required />
+          </div>
+          <div class="form-group">
+            <label for="a_password">Password</label>
+            <input id="a_password" type="password" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+            <button type="submit" class="btn-primary">Login</button>
+          </div>
+        </form>
+        <p class="auth-toggle" style="margin-top:12px;color:var(--muted);font-size:13px">Don't have an account? <a href="#" onclick="showSignup(event)">Sign up</a></p>
+      </section>
+
+      <section id="signupSection" style="background:white;padding:18px;border-radius:12px;display:none;">
+        <h2 style="font-family: 'Playfair Display', serif;color:var(--green);margin-bottom:12px;">Create an account</h2>
+        <form id="authSignup">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="s_firstName">First Name</label>
+              <input id="s_firstName" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="s_lastName">Last Name</label>
+              <input id="s_lastName" type="text" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="s_email">Email</label>
+            <input id="s_email" type="email" required />
+          </div>
+          <div class="form-group">
+            <label for="s_password">Password</label>
+            <input id="s_password" type="password" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+            <button type="submit" class="btn-primary">Sign Up</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🌾</span>
+      <span class="brand-name">AgroRise</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span>📊</span> Dashboard
+      </a>
+      <a class="nav-item" data-page="products" onclick="showPage('products')">
+        <span>🌿</span> Products
+      </a>
+      <a class="nav-item" data-page="farmers" onclick="showPage('farmers')">
+        <span>👨‍🌾</span> Farmers
+      </a>
+      <a class="nav-item" data-page="orders" onclick="showPage('orders')">
+        <span>📦</span> Orders
+      </a>
+      <a class="nav-item" data-page="market" onclick="showPage('market')">
+        <span>💹</span> Market Prices
+      </a>
+      <a class="nav-item" data-page="schemes" onclick="showPage('schemes')">
+        <span>🏛️</span> Govt. Schemes
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">DP</div>
+        <div>
+          <div class="user-name">Deekshitha Palnati</div>
+          <div class="user-role">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="breadcrumb">Home › <span id="breadcrumb">Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <a href="buyer-login.html" class="btn-sm btn-primary" style="margin-right:10px;">Buyer Login</a>
+        <a href="seller-login.html" class="btn-sm btn-primary" style="margin-right:10px;">Seller Login</a>
+        <div class="search-wrap">
+          <input type="text" placeholder="Search..." id="globalSearch"/>
+          <span>🔍</span>
+        </div>
+        <button class="notif-btn">🔔 <span class="badge">3</span></button>
+      </div>
+    </div>
+
+    <!-- Pages -->
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card green">
+          <div class="stat-icon-bg">🌾</div>
+          <div class="stat-num" id="totalProducts">24</div>
+          <div class="stat-label">Total Products</div>
+          <div class="stat-change up">↑ 4 this month</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon-bg">👨‍🌾</div>
+          <div class="stat-num" id="totalFarmers">142</div>
+          <div class="stat-label">Registered Farmers</div>
+          <div class="stat-change up">↑ 12 this month</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon-bg">📦</div>
+          <div class="stat-num" id="totalOrders">89</div>
+          <div class="stat-label">Active Orders</div>
+          <div class="stat-change up">↑ 8 today</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon-bg">💰</div>
+          <div class="stat-num" id="totalRevenue">₹4.2L</div>
+          <div class="stat-label">Monthly Revenue</div>
+          <div class="stat-change up">↑ 18%</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Orders</h3>
+            <button class="view-all" onclick="showPage('orders')">View All</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Order ID</th><th>Farmer</th><th>Product</th><th>Status</th></tr></thead>
+            <tbody id="recentOrdersTable"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Top Products</h3>
+          </div>
+          <div id="topProductsChart"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header"><h3>🌤️ Today's Farm Advisory</h3></div>
+        <div class="advisory-grid" id="advisoryGrid"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="page" id="page-products">
+      <div class="page-actions">
+        <input type="text" class="filter-input" placeholder="🔍 Search products..." id="productSearch" oninput="renderProducts()"/>
+        <select class="filter-select" id="categoryFilter" onchange="renderProducts()">
+          <option value="">All Categories</option>
+          <option value="Grains">Grains</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Spices">Spices</option>
+          <option value="Pulses">Pulses</option>
+        </select>
+        <button class="btn-primary" onclick="toggleProductForm()">+ Add Product</button>
+      </div>
+      <div id="productFormPanel" class="product-form-panel" style="display:none;">
+        <div class="form-row">
+          <div class="form-group"><label>Product Name</label><input id="p_name" placeholder="e.g. Basmati Rice"/></div>
+          <div class="form-group"><label>Emoji</label><input id="p_emoji" placeholder="🌾" maxlength="2"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Category</label>
+            <select id="p_category">
+              <option>Grains</option><option>Vegetables</option><option>Fruits</option><option>Spices</option><option>Pulses</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Unit</label>
+            <select id="p_unit"><option value="kg">kg</option><option value="piece">piece</option><option value="dozen">dozen</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Price (₹)</label><input type="number" id="p_price" placeholder="0"/></div>
+          <div class="form-group"><label>Stock</label><input type="number" id="p_stock" placeholder="0"/></div>
+        </div>
+        <div class="form-group"><label>Farmer</label><input id="p_farmer" placeholder="Farmer name"/></div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="toggleProductForm()">Cancel</button>
+          <button class="btn-primary" onclick="saveProductFromPage()">Save Product</button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- FARMERS -->
+    <div class="page" id="page-farmers">
+      <div class="page-actions">
+        <input type="text" class="filter-input" placeholder="🔍 Search farmers..." id="farmerSearch" oninput="renderFarmers()"/>
+        <button class="btn-primary" onclick="openModal('addFarmer')">+ Add Farmer</button>
+      </div>
+      <table class="data-table full-table">
+        <thead>
+          <tr>
+            <th>Farmer</th><th>Village</th><th>District</th><th>Crop</th><th>Area (acres)</th><th>Phone</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="farmersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="page-actions">
+        <select class="filter-select" id="orderStatusFilter" onchange="renderOrders()">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+        <button class="btn-primary" onclick="openModal('addOrder')">+ New Order</button>
+      </div>
+      <table class="data-table full-table">
+        <thead>
+          <tr><th>Order ID</th><th>Farmer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- MARKET PRICES -->
+    <div class="page" id="page-market">
+      <div class="card">
+        <div class="card-header"><h3>📊 Today's Mandi (Market) Prices</h3><span class="tag">Live Data</span></div>
+        <table class="data-table full-table">
+          <thead>
+            <tr><th>Commodity</th><th>Min Price (₹/Qtl)</th><th>Max Price (₹/Qtl)</th><th>Modal Price</th><th>Market</th><th>Trend</th></tr>
+          </thead>
+          <tbody id="marketTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GOVT SCHEMES -->
+    <div class="page" id="page-schemes">
+      <div class="schemes-grid" id="schemesGrid"></div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Item</h3>
+        <button onclick="closeModal()" class="close-btn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Hide main app by default until user logs in
+    document.body.classList.add('logged-out');
+
+    function enterApp() {
+      document.getElementById('auth-container').style.display = 'none';
+      document.body.classList.remove('logged-out');
+      // ensure dashboard renders
+      renderDashboard();
+      showPage('dashboard');
+    }
+
+    document.getElementById('authLogin').addEventListener('submit', function(e){
+      e.preventDefault();
+      // simple client-side "login" — accepts any input
+      enterApp();
+    });
+
+    document.getElementById('authSignup').addEventListener('submit', function(e){
+      e.preventDefault();
+      // create a lightweight localStorage user record (no backend)
+      const users = JSON.parse(localStorage.getItem('agro_users') || '[]');
+      users.push({ id: Date.now(), first: document.getElementById('s_firstName').value, last: document.getElementById('s_lastName').value, email: document.getElementById('s_email').value });
+      localStorage.setItem('agro_users', JSON.stringify(users));
+      alert('Account created locally — entering app');
+      enterApp();
+    });
+
+    function showSignup(e) {
+      if (e) e.preventDefault();
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('signupSection').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLogin(e) {
+      if (e) e.preventDefault();
+      document.getElementById('signupSection').style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

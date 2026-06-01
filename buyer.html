@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroRise Buyer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🛒</span>
+      <span class="brand-name">AgroRise Buyer</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-page="products" onclick="showPage('products')">
+        <span>🌿</span> Products
+      </a>
+      <a class="nav-item" data-page="cart" onclick="showPage('cart')">
+        <span>🛒</span> Cart
+      </a>
+      <a class="nav-item" data-page="checkout" onclick="showPage('checkout')">
+        <span>💳</span> Checkout
+      </a>
+    </nav>
+    <div class="sidebar-footer" onclick="toggleBuyerMenu()" style="cursor:pointer;">
+      <div class="user-info">
+        <div class="user-avatar">BY</div>
+        <div>
+          <div class="user-name">Buyer</div>
+          <div class="user-role">Customer</div>
+        </div>
+      </div>
+    </div>
+    <button class="sidebar-logout" onclick="logoutBuyer()">Log Out</button>
+  </aside>
+
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Products</div>
+        <div class="breadcrumb">Home › <span id="breadcrumb">Products</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <input type="text" placeholder="Search..." id="productSearch" oninput="renderProducts()" />
+          <span>🔍</span>
+        </div>
+        <button class="btn-primary" onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="page active" id="page-products">
+      <div class="page-actions">
+        <button class="btn-primary" onclick="showPage('cart')">View Cart</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="page" id="page-cart">
+      <div class="page-actions">
+        <button class="btn-cancel" onclick="showPage('products')">Continue Shopping</button>
+        <button class="btn-primary" onclick="showPage('checkout')">Proceed to Checkout</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Your Cart</h3></div>
+        <div id="cartContent"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-checkout">
+      <div class="page-actions">
+        <button class="btn-cancel" onclick="showPage('cart')">Back to Cart</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Checkout</h3></div>
+        <div id="checkoutContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="buyer-app-panel" id="buyerAppPanel">
+    <div class="buyer-app-card">
+      <div class="buyer-app-header">
+        <div>
+          <div class="buyer-app-title">My Profile</div>
+          <div class="buyer-app-subtitle">Buyer applications</div>
+        </div>
+        <button class="close-btn" onclick="toggleBuyerMenu()">✕</button>
+      </div>
+      <div class="buyer-app-list">
+        <button onclick="showBuyerApp('profile')">My Profile</button>
+        <button onclick="showBuyerApp('orders')">My Orders</button>
+        <button onclick="showBuyerApp('payments')">My Saved Payment</button>
+      </div>
+      <div class="buyer-app-content" id="buyerAppContent">
+        <div class="section-title">Welcome</div>
+        <p>Use the menu to view your buyer applications, orders, coupons, wallet and payments.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="buyer.js"></script>
+</body>
+</html>

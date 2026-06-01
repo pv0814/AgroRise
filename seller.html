@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroRise Seller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🏪</span>
+      <span class="brand-name">AgroRise Seller</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-page="products" onclick="showPage('products')">
+        <span>📦</span> Products
+      </a>
+      <a class="nav-item" data-page="orders" onclick="showPage('orders')">
+        <span>📝</span> Orders
+      </a>
+      <a class="nav-item" data-page="profile" onclick="showPage('profile')">
+        <span>👤</span> Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">SL</div>
+        <div>
+          <div class="user-name" id="sellerName">Seller</div>
+          <div class="user-role">Vendor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Products</div>
+        <div class="breadcrumb">Home › <span id="breadcrumb">Products</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <input type="text" placeholder="Search products..." id="sellerSearch" oninput="renderProducts()" />
+          <span>🔍</span>
+        </div>
+        <button class="btn-primary" onclick="toggleProductForm()">Add Product</button>
+      </div>
+    </div>
+
+    <div class="page active" id="page-products">
+      <div class="page-actions">
+        <button class="btn-primary" onclick="toggleProductForm()">Upload New Product</button>
+      </div>
+      <div class="card" id="productPanel" style="display:none; margin-bottom: 20px;">
+        <div class="card-header"><h3>Add / Edit Product</h3></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label>Product Name</label><input id="productName" placeholder="e.g. Organic Tomato" /></div>
+            <div class="form-group"><label>Category</label><input id="productCategory" placeholder="Vegetables" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Price (₹ per unit)</label><input id="productPrice" type="number" placeholder="Price" /></div>
+            <div class="form-group"><label>Stock</label><input id="productStock" type="number" placeholder="Quantity" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Unit</label><input id="productUnit" placeholder="kg / pack" /></div>
+            <div class="form-group"><label>Image URL</label><input id="productImage" placeholder="Optional image URL" /></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="productDescription" placeholder="Short product description" style="min-height:90px;"></textarea></div>
+          <div class="modal-actions">
+            <button class="btn-cancel" onclick="toggleProductForm()">Cancel</button>
+            <button class="btn-primary" onclick="saveProduct()">Save Product</button>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid" id="sellerProductsGrid"></div>
+    </div>
+
+    <div class="page" id="page-orders">
+      <div class="card">
+        <div class="card-header"><h3>Orders Received</h3></div>
+        <div class="card-body">
+          <div id="sellerOrdersTable"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-profile">
+      <div class="card">
+        <div class="card-header"><h3>Seller Profile</h3></div>
+        <div class="card-body" id="sellerProfileContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="seller.js"></script>
+</body>
+</html>

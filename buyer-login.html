@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buyer Login - AgroRise</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background-image: linear-gradient(rgba(16, 67, 37, 0.55), rgba(16, 67, 37, 0.55)), url('https://images.unsplash.com/photo-1517964603305-025c8f1b84b8?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Sora', sans-serif;
+      color: #152f17;
+    }
+    .login-card {
+      width: min(480px, calc(100vw - 32px));
+      padding: 34px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .login-hero {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .login-hero h2 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      color: var(--green);
+    }
+    .login-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .login-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .login-actions a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="login-hero">
+      <h2>Buyer Login</h2>
+      <p>Sign in to your AgroRise buyer account to explore fresh produce, manage orders, and pay securely.</p>
+    </div>
+    <form id="buyerLogin">
+      <div class="form-group">
+        <label for="buyerEmail">Email</label>
+        <input id="buyerEmail" type="email" required />
+      </div>
+      <div class="form-group">
+        <label for="buyerPassword">Password</label>
+        <input id="buyerPassword" type="password" required />
+      </div>
+      <div class="login-actions">
+        <a href="index.html">Home</a>
+        <button type="submit" class="btn-primary">Login</button>
+      </div>
+    </form>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted);">New to AgroRise? <a href="buyer-signup.html">Create buyer account</a> | <a href="seller-login.html">Seller login</a></p>
+  </main>
+
+  <script>
+    document.getElementById('buyerLogin').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const users = JSON.parse(localStorage.getItem('agro_buyer_users') || '[]');
+      const user = users.find(u => u.email === email) || { name: email.split('@')[0], email, address: '', phone: '' };
+      localStorage.setItem('agro_buyer_current', JSON.stringify(user));
+      window.location = 'buyer.html';
+    });
+  </script>
+</body>
+</html>

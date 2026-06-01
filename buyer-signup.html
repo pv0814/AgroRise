@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buyer Sign Up - AgroRise</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background-image: linear-gradient(rgba(16, 67, 37, 0.55), rgba(16, 67, 37, 0.55)), url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Sora', sans-serif;
+      color: #152f17;
+    }
+    .signup-card {
+      width: min(520px, calc(100vw - 32px));
+      padding: 34px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .signup-hero {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .signup-hero h2 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      color: var(--green);
+    }
+    .signup-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .signup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .signup-actions a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="signup-card">
+    <div class="signup-hero">
+      <h2>Buyer Sign Up</h2>
+      <p>Create your AgroRise buyer account and start shopping fresh products from the market.</p>
+    </div>
+    <form id="buyerSignup">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="buyerFirstName">First Name</label>
+          <input id="buyerFirstName" type="text" placeholder="First name" required />
+        </div>
+        <div class="form-group">
+          <label for="buyerLastName">Last Name</label>
+          <input id="buyerLastName" type="text" placeholder="Last name" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="buyerEmail">Email Address</label>
+        <input id="buyerEmail" type="email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="buyerPhone">Phone Number</label>
+        <input id="buyerPhone" type="tel" placeholder="10-digit mobile number" pattern="\d{10}" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="buyerPassword">Password</label>
+          <input id="buyerPassword" type="password" placeholder="Min 6 characters" required />
+        </div>
+        <div class="form-group">
+          <label for="buyerConfirmPassword">Confirm Password</label>
+          <input id="buyerConfirmPassword" type="password" placeholder="Repeat password" required />
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:12px;">
+        <label style="font-size:0.95rem;line-height:1.5;"><input id="buyerTerms" type="checkbox" style="margin-right:8px;" required/> I agree to the <a href="#" style="color:var(--green);text-decoration:underline;">Terms & Conditions</a></label>
+      </div>
+      <div class="signup-actions">
+        <a href="buyer-login.html">Back to Login</a>
+        <button type="submit" class="btn-primary">Create Buyer Account →</button>
+      </div>
+    </form>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted);">Already a buyer? <a href="buyer-login.html">Sign In</a> | <a href="seller-login.html">Seller login</a></p>
+  </main>
+
+  <script>
+    document.getElementById('buyerSignup').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('buyerFirstName').value.trim();
+      const lastName = document.getElementById('buyerLastName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const password = document.getElementById('buyerPassword').value;
+      const confirmPassword = document.getElementById('buyerConfirmPassword').value;
+      const termsAccepted = document.getElementById('buyerTerms').checked;
+
+      if (!termsAccepted) {
+        alert('Please agree to the Terms & Conditions.');
+        return;
+      }
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('agro_buyer_users') || '[]');
+      const user = { id: Date.now(), name: `${firstName} ${lastName}`.trim(), email, phone, password, paymentMethods: [] };
+      users.push(user);
+      localStorage.setItem('agro_buyer_users', JSON.stringify(users));
+      localStorage.setItem('agro_buyer_current', JSON.stringify(user));
+      alert('Buyer account created. Redirecting to buyer dashboard.');
+      window.location = 'buyer.html';
+    });
+  </script>
+</body>
+</html>
